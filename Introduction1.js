@@ -24,19 +24,36 @@
 
 
 
-let form = document.getElementById("form")
-let nam = document.getElementById("name")
-let age = document.getElementById("age")
-let cont = document.getElementById("cont")
 
-form.addEventListener("submit", submitted)
+// let form = document.getElementById("form")
+// let nam = document.getElementById("name")
+// let nam2 = document.getElementById("name1")
+// let age = document.getElementById("age")
+// let cont = document.getElementById("cont")
 
-function submitted(t) {
-    t.preventDefault()
+// form.addEventListener("submit", submitted)
 
-    let a = age.value
-    let n = nam.value
+// function submitted(t) {
+//     t.preventDefault()
 
-    cont.innerHTML = `<p>Welcome ${n}! Your age is ${a}</p>`
+//     let b = nam2.value
+//     let a = age.value
+//     let n = nam.value
+
+//     cont.innerHTML = `<p>Welcome ${n}! ${b} ... Your age is ${a}</p>`
+// }
+
+
+
+let inp = document.getElementById("inp");
+
+inp.addEventListener("input", handleInput);
+
+let cont = document.getElementById("cont");
+
+function handleInput(e) {
+    console.log(e.target.value);
+    cont.innerHTML = `<p>${e.target.value}</p>`;
 }
+console.log(inp)
 
