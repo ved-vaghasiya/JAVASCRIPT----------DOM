@@ -15,6 +15,22 @@ let winCond = [
 let prev = "0"
 let gameOver = false
 
+// Start with O
+document.getElementById("startO").addEventListener("mousemove", function() {
+    
+    // resetGame()
+    
+    
+    prev = "X"
+})
+
+// Start with X
+document.getElementById("startX").addEventListener("mousemove", function() {
+    // resetGame()
+    prev = "O"
+})
+
+// Game logic
 for (let i = 0; i < btn.length; i++) {
 
     btn[i].addEventListener("click", function() {
@@ -36,6 +52,7 @@ for (let i = 0; i < btn.length; i++) {
     })
 }
 
+// Winning condition
 function win() {
 
     for (let i = 0; i < winCond.length; i++) {
@@ -58,6 +75,7 @@ function win() {
         }
     }
 
+    // Draw condition
     let draw = true
 
     for (let i = 0; i < btn.length; i++) {
@@ -73,7 +91,8 @@ function win() {
     }
 }
 
-document.getElementById("reset").addEventListener("click", function() {
+// Reset function
+function resetGame() {
 
     for (let i = 0; i < btn.length; i++) {
         btn[i].innerHTML = ""
@@ -83,5 +102,7 @@ document.getElementById("reset").addEventListener("click", function() {
     gameOver = false
 
     document.getElementById("message").innerHTML = ""
+}
 
-})
+// Reset button
+document.getElementById("reset").addEventListener("click", resetGame)
