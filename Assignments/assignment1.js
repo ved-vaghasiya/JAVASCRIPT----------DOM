@@ -192,3 +192,31 @@ function randomQuote(){
 
 
 const div = document.createElement("div");
+
+
+
+
+//10
+
+var taskInput = document.getElementById("taskInput");
+var addBtn = document.getElementById("addBtn");
+var todoList = document.getElementById("todoList");
+
+addBtn.addEventListener("click", function () {
+    var taskText = taskInput.value;
+
+    if (taskText !== "") {
+        var li = document.createElement("li");
+        li.textContent = taskText + " ";
+
+        var delBtn = document.createElement("button");
+        delBtn.textContent = "Delete";
+        delBtn.addEventListener("click", function () {
+            li.remove();
+        });
+
+        li.appendChild(delBtn);
+        todoList.appendChild(li);
+        taskInput.value = "";
+    }
+});
